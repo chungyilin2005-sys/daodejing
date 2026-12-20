@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>道德經</title>
+<!-- NoUploadWeb：搜尋與分享用的說明 -->
+<meta name="description" content="八十一章原文朗讀、描字、白話與黃元吉注釋。免費、免註冊，資料只存在你自己的瀏覽器。">
+<link rel="canonical" href="https://nouploadweb.com/daodejing/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoUploadWeb">
+<meta property="og:title" content="道德經｜NoUploadWeb">
+<meta property="og:description" content="八十一章原文朗讀、描字、白話與黃元吉注釋。免費、免註冊，資料只存在你自己的瀏覽器。">
+<meta property="og:url" content="https://nouploadweb.com/daodejing/">
 <!-- 主畫面與分頁圖示：build.py 產生的 icons/icon-512.png 以 base64 內嵌 -->
 <link rel="icon" type="image/png" sizes="512x512" href="data:image/png;base64,__ICON_B64__" id="appIcon">
 <link rel="apple-touch-icon" href="data:image/png;base64,__ICON_B64__">
@@ -368,6 +376,10 @@ main{flex:1;min-height:0;position:relative}
   <div class="row"><input type="range" id="penRange" min="2" max="8" step="0.5" aria-label="筆畫粗細"><output id="penOut"></output></div>
   <h3>描寫紀錄</h3>
   <button class="btn danger" id="wipe">清除所有描寫</button>
+
+<!-- NoUploadWeb 共用頁尾：/shared/nuw.js 會在這裡畫出「你可能也會用」（讀不到時保留這行回首頁連結） -->
+<div id="nuw-footer"><p style="text-align:center;font-size:14px;margin:32px 0 16px"><a href="https://nouploadweb.com/">更多免費小工具：NoUploadWeb 首頁</a></p></div>
+<script src="/shared/nuw.js" defer></script>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
