@@ -1,0 +1,31 @@
+{
+  "name": "道德經",
+  "short_name": "道德經",
+  "description": "八十一章原文朗讀、描字、白話與黃元吉注釋。免費、免註冊，資料只存在你自己的瀏覽器。",
+  "lang": "zh-Hant-TW",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#16203A",
+  "background_color": "#ECEBE6",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

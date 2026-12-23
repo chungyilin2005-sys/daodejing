@@ -79,6 +79,7 @@ def make_icon():
     d.text(((S - (r - l)) / 2 - l, (S - (b - t)) / 2 - t), "道", font=font, fill="#D3B169")
     os.makedirs(os.path.dirname(ICON), exist_ok=True)
     img.save(ICON, optimize=True)
+    img.resize((192, 192), Image.LANCZOS).save(ICON.replace("512", "192"), optimize=True)  # manifest 用
 try:
     make_icon()
     print(f"已產生圖示 {ICON}（{os.path.getsize(ICON) // 1024} KB）")

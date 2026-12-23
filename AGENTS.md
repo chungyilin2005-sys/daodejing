@@ -112,3 +112,10 @@ Playwright 無法驗證實際聲音、Claude 語音、Android 檔案選擇器與
 ## 使用說明與常見問題（2026-12-20）
 
 頁面上的「怎麼用」和「常見問題」是寫死在 HTML 裡的文字（比照購物清單，Google 也讀得到）。改了按鈕名稱、功能或資料存放方式時，記得一起改這段說明，不然說明會和畫面對不上。
+
+## 離線與安裝（PWA，2026-12-23）
+
+- `manifest.webmanifest`、`sw.js` 在根目錄，手寫、不經 `build.py`。範本只在 https 且非 claude.ai 時才掛上它們，Artifact 版維持零網路請求。
+- `sw.js` 存整個 `index.html`（含內嵌的錄音與字體）。有網路時一律先拿新版，只改 `index.html` 不必動 `VERSION`；改 manifest 或圖示才加一。
+- 安裝按鈕（`#installBtn`）只放在設定面板最下方，不做彈出或頂端提示。
+- `icons/icon-192.png` 和 `icon-512.png` 一樣由 `build.py` 產生。

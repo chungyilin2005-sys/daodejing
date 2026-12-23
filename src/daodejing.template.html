@@ -397,9 +397,12 @@ main{flex:1;min-height:0;position:relative}
   <h4>經文從哪裡來？</h4>
   <p>經文和黃元吉《道德經注釋》（清光緒十年刊）取自維基文庫，屬於公有領域。</p>
   <h4>沒有網路可以用嗎？</h4>
-  <p>要有網路才能打開這個網頁。</p>
+  <p>可以。先在有網路時打開一次，等整頁下載完（約 12 MB），之後沒網路也能打開。經文的預錄朗讀也能聽；注釋和白話用的是手機語音，能不能離線念依手機而定。</p>
   <h4>要收費或註冊嗎？</h4>
   <p>免費使用，也不用註冊帳號，用瀏覽器打開就能用。</p>
+  <h4>怎麼加到手機主畫面？</h4>
+  <p>iPhone／iPad 用 Safari 開啟本頁，按「分享」，選「加入主畫面」。Android 用 Chrome 開啟本頁，點右上角選單「⋮」，選「安裝應用程式」或「加到主畫面」。</p>
+  <p style="margin-top:8px"><button type="button" class="btn" id="installBtn" hidden>安裝到主畫面</button></p>
 </div>
 <!-- NoUploadWeb 共用頁尾：/shared/nuw.js 會在這裡畫出「你可能也會用」（讀不到時保留這行回首頁連結） -->
 <div id="nuw-footer"><p style="text-align:center;font-size:14px;margin:32px 0 16px"><a href="https://nouploadweb.com/">更多免費小工具：NoUploadWeb 首頁</a></p></div>
@@ -1693,19 +1696,23 @@ function go(v,n){
 document.querySelectorAll(".tab").forEach(function(t){t.onclick=function(){go(t.dataset.view);};});
 window.addEventListener("hashchange",function(){var p=parseHash();show(p.v,p.n);});
 
-/* ---------- 加到主畫面 ---------- */
-// 只在一般 https 網站（如 GitHub Pages）動態加上 manifest，讓 Chrome「加到主畫面」用「道」字圖示與名稱。
+/* ---------- 加到主畫面與離線 ---------- */
+// 只在一般 https 網站（如 GitHub Pages）加上 manifest 與 service worker（sw.js，存整頁供離線使用）。
 // claude.ai Artifact 與直接開檔案時略過，維持零網路請求。
 (function(){
   try{
     if(location.protocol!=="https:"||/claude/.test(location.hostname))return;
-    var icon=$("appIcon").href,base=location.href.split("#")[0];
-    var m={name:"道德經",short_name:"道德經",start_url:base,scope:base.replace(/[^\/]*$/,""),
-      display:"standalone",background_color:"#ECEBE6",theme_color:"#16203A",
-      icons:[{src:icon,sizes:"512x512",type:"image/png",purpose:"any"},{src:icon,sizes:"512x512",type:"image/png",purpose:"maskable"}]};
-    var l=document.createElement("link");l.rel="manifest";
-    l.href="data:application/manifest+json;charset=utf-8,"+encodeURIComponent(JSON.stringify(m));
+    var l=document.createElement("link");l.rel="manifest";l.href="manifest.webmanifest";
     document.head.appendChild(l);
+    if("serviceWorker" in navigator){
+      var reg=function(){navigator.serviceWorker.register("sw.js").catch(function(){});};
+      if(document.readyState==="complete")reg();else window.addEventListener("load",reg);
+    }
+    // 安裝按鈕：瀏覽器可以安裝時才顯示，只放在設定面板最下方，不跳提示
+    var deferred=null,b=$("installBtn");
+    window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;b.hidden=false;});
+    window.addEventListener("appinstalled",function(){b.hidden=true;});
+    b.onclick=function(){if(!deferred)return;var p=deferred;deferred=null;p.prompt();p.userChoice.then(function(){b.hidden=true;});};
   }catch(e){}
 })();
 
